@@ -1,0 +1,7 @@
+openai
+python-dotenv
+langchain
+langchain-groq
+langgraph
+pydantic
+typing-extensions
