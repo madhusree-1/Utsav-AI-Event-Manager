@@ -119,36 +119,26 @@ The primary Telegram bot implementation is maintained separately from its backup
 
 The project is organized into separate modules for application logic, agent workflows, integrations, and data management.
 
-```text
-                  User
-                    |
-                    |
-              Telegram Bot
-                    |
-                    |
-             Event Management
-                    |
-                    |
-             Agent Workflow
-                    |
-          ----------------------
-          |                    |
-      AI Agents           Supervisor
-          |                    |
-          -----------|----------
-                     |
-               Tools / State
-                     |
-          ----------------------
-          |                    |
-      Google Sheets        External APIs
-          |                    |
-     Event Records       Pixabay / Groq
-                     |
-              Email Workflow
-                     |
-              Manager Review
-```
+flowchart TD
+    A[User] --> B[Telegram Bot]
+    B --> C[Event Management]
+    C --> D[Agent Workflow]
+
+    D --> E[AI Agents]
+    D --> F[Supervisor]
+
+    E --> G[Tools and State]
+    F --> G
+
+    G --> H[Google Sheets]
+    G --> I[External APIs]
+
+    H --> J[Event Records]
+    I --> K[Groq API]
+    I --> L[Pixabay API]
+
+    G --> M[Email Workflow]
+    M --> N[Manager Review]
 
 This diagram represents the high-level organization of the project. The exact execution sequence depends on the implemented graph and agent definitions.
 
